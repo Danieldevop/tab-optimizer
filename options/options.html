@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="options.css">
+  <title>Tab Optimizer · Opciones</title>
+</head>
+<body>
+  <header class="header">
+    <h1>Opciones de Tab Optimizer</h1>
+    <button id="open-dashboard" class="ghost">Abrir dashboard</button>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Optimización</h2>
+
+      <label class="field">
+        <span>Optimización automática</span>
+        <input type="checkbox" id="autoOptimize">
+        <small>Optimiza en segundo plano cuando la RAM del navegador supera el umbral.</small>
+      </label>
+
+      <label class="field">
+        <span>Umbral de RAM del navegador (MB)</span>
+        <input type="number" id="memoryThresholdMB" min="100" max="32768" step="50">
+        <small>Dispara la auto-optimización cuando la RAM total de los procesos del navegador supera este valor.</small>
+      </label>
+
+      <label class="field">
+        <span>Modo de optimización</span>
+        <select id="optimizationMode">
+          <option value="balanced">Equilibrado (recomendado)</option>
+          <option value="aggressive">Agresivo</option>
+          <option value="manual">Solo manual</option>
+        </select>
+        <small>El modo agresivo suspende también pestañas mixtas en primer plano no activas.</small>
+      </label>
+
+      <label class="field">
+        <span>Suspender media automáticamente</span>
+        <input type="checkbox" id="suspendMedia">
+        <small>⚠ No recomendado: detiene video/audio en reproducción. Por defecto desactivado.</small>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Notificaciones</h2>
+      <label class="field">
+        <span>Notificar "X MB liberados"</span>
+        <input type="checkbox" id="notificationsEnabled">
+        <small>Muestra una notificación tras cada optimización.</small>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Exclusiones por dominio</h2>
+      <label class="field">
+        <span>Dominios a excluir (uno por línea)</span>
+        <textarea id="excludedDomains" rows="6" placeholder="ejemplo.com&#10;web.whatsapp.com&#10;mail.google.com"></textarea>
+        <small>Estas pestañas nunca se suspenderán automáticamente.</small>
+      </label>
+    </section>
+
+    <section class="panel muted">
+      <h2>Métricas de hardware</h2>
+      <p>
+        Una extensión de navegador <strong>no puede leer temperatura de CPU ni velocidad de
+        ventilador</strong> directamente. Esta versión usa la ruta de <strong>degradación elegante</strong>:
+        muestra RAM y CPU vía <code>chrome.system.memory</code>, <code>chrome.system.cpu</code> y
+        <code>chrome.processes</code>, y "No disponible" para temperatura/ventilador.
+      </p>
+      <p>
+        La solución completa requiere un <strong>host de Native Messaging</strong> (app auxiliar que
+        lea sensores con psutil/lm-sensors/WMI). No está incluida en esta entrega.
+      </p>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="primary">Guardar</button>
+      <span id="status"></span>
+    </div>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

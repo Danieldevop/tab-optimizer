@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dashboard.css">
+  <title>Tab Optimizer · Dashboard</title>
+</head>
+<body>
+  <header class="header">
+    <h1>Tab Optimizer <span class="sub">· Dashboard</span></h1>
+    <div class="header-actions">
+      <button id="optimize-all" class="primary">Optimizar todo</button>
+      <button id="open-options" class="ghost">Opciones</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="card" title="RAM usada por todos los procesos del navegador">
+      <div class="card-label">RAM navegador</div>
+      <div class="card-value" id="ram-browser">—</div>
+      <div class="card-sub" id="process-count">—</div>
+    </div>
+    <div class="card" title="CPU agregada de todos los procesos del navegador (fracción de núcleo)">
+      <div class="card-label">CPU navegador</div>
+      <div class="card-value" id="cpu-browser">—</div>
+      <div class="card-sub" id="cpu-system">—</div>
+    </div>
+    <div class="card" title="RAM total usada del sistema (no solo del navegador)">
+      <div class="card-label">RAM sistema</div>
+      <div class="card-value" id="ram-system">—</div>
+      <div class="card-sub" id="ram-system-sub">—</div>
+    </div>
+    <div class="card muted" title="No disponible sin host de Native Messaging">
+      <div class="card-label">Temperatura CPU</div>
+      <div class="card-value" id="temp">No disponible</div>
+    </div>
+    <div class="card muted" title="No disponible sin host de Native Messaging">
+      <div class="card-label">Velocidad ventilador</div>
+      <div class="card-value" id="fan">No disponible</div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stats-card">
+      <div class="stats-label">Última optimización</div>
+      <div class="stats-value" id="last-freed">—</div>
+      <div class="stats-sub" id="last-suspended">—</div>
+    </div>
+    <p class="sensor-note" id="sensor-note"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Pestañas <span class="hint">(clic en una cabecera para ordenar)</span></h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th data-sort="title">Título</th>
+          <th data-sort="domain">Dominio</th>
+          <th data-sort="kind">Tipo</th>
+          <th data-sort="cpu">CPU</th>
+          <th data-sort="memoryMB">RAM</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tabs-body"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Procesos del navegador</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>CPU</th>
+          <th>RAM</th>
+        </tr>
+      </thead>
+      <tbody id="processes-body"></tbody>
+    </table>
+  </section>
+
+  <footer class="footer">
+    <span>Refresco automático cada 2.5 s · pausa al ocultar la pestaña</span>
+  </footer>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

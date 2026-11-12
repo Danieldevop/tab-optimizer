@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>Tab Optimizer</title>
+</head>
+<body>
+  <header class="header">
+    <h1>Tab Optimizer</h1>
+    <div class="header-actions">
+      <button id="open-dashboard" class="ghost" title="Abrir dashboard a pantalla completa">Dashboard</button>
+      <button id="open-options" class="ghost" title="Opciones">⚙</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="card" title="RAM usada por todos los procesos del navegador">
+      <div class="card-label">RAM navegador</div>
+      <div class="card-value" id="ram-browser">—</div>
+    </div>
+    <div class="card" title="CPU agregada de todos los procesos del navegador">
+      <div class="card-label">CPU navegador</div>
+      <div class="card-value" id="cpu-browser">—</div>
+    </div>
+    <div class="card" title="RAM total usada del sistema (no solo del navegador)">
+      <div class="card-label">RAM sistema</div>
+      <div class="card-value" id="ram-system">—</div>
+    </div>
+    <div class="card muted" title="No disponible sin host de Native Messaging">
+      <div class="card-label">Temp / Ventilador</div>
+      <div class="card-value" id="sensors">No disponible</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <button id="optimize-all" class="primary">Optimizar todo</button>
+    <span id="last-result" class="last-result"></span>
+  </div>
+
+  <ul id="tabs-list" class="tabs"></ul>
+
+  <footer class="footer">
+    <span>Refresco automático cada 2.5 s · pausa al ocultar</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

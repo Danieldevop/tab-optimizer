@@ -1,0 +1,13 @@
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores / IDEs
+.vscode/
+.idea/
+
+# Dependencias y build (si algún día se añaden)
+node_modules/
+dist/
+*.log
